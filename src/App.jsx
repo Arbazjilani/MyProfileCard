@@ -962,108 +962,151 @@
 
 // ========================================  5-day  ===========================================
 
-import React, { useState } from "react";
-import EmployeeForm from "./Task-day-5/components/EmployeeForm";
-;import EmployeeTable from "./Task-day-5/components/EmployeeTable";
-import useEmployees from "./Task-day-5/hooks/useEmployees";
+// import React, { useState } from "react";
+// import EmployeeForm from "./Task-day-5/components/EmployeeForm";
+// ;import EmployeeTable from "./Task-day-5/components/EmployeeTable";
+// import useEmployees from "./Task-day-5/hooks/useEmployees";
+
+// export default function App() {
+//   const {
+//     employees,
+//     loading,
+//     error,
+//     fetchEmployees,
+//     handleAdd,
+//     handleUpdate,
+//     handleDelete,
+//     handleSearch,
+//   } = useEmployees();
+
+//   const [editEmployee, setEditEmployee] = useState(null);
+//   const [search, setSearch] = useState("");
+
+//   const handleSearchChange = (e) => {
+//     const value = e.target.value;
+//     setSearch(value);
+//     handleSearch(value);
+//   };
+
+//   return (
+//     <div className="min-h-screen bg-slate-100 py-8 px-4">
+//       <div className="max-w-7xl mx-auto">
+
+//         {/* Heading */}
+//         <div className="bg-white rounded-2xl shadow-md p-6 mb-6">
+//           <h1 className="text-4xl font-bold text-center text-blue-700">
+//             Employee Management System
+//           </h1>
+//         </div>
+
+//         {/* Employee Form */}
+//         <div className="mt-6">
+//           <EmployeeForm
+//             editEmployee={editEmployee}
+//             setEditEmployee={setEditEmployee}
+//             handleAdd={handleAdd}
+//             handleUpdate={handleUpdate}
+//           />
+//         </div>
+
+//         {/* Search + Refresh */}
+//         <div className="bg-white rounded-2xl shadow-md p-4 mt-6">
+//           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+//             {/* Search Bar */}
+//             <div className="flex-1">
+//               <input
+//                 type="text"
+//                 placeholder="Search by name or department..."
+//                 value={search}
+//                 onChange={handleSearchChange}
+//                 className="w-full border border-gray-300 p-3 rounded-lg shadow-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+//               />
+//             </div>
+
+//             {/* Refresh Button */}
+//             <button
+//               onClick={fetchEmployees}
+//               className="px-5 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-all duration-200 shadow-md"
+//             >
+//               🔄 Refresh Employees
+//             </button>
+
+//           </div>
+//         </div>
+
+//         {/* Error Message */}
+//         {error && (
+//           <div className="mt-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl">
+//             <p className="font-semibold">⚠ {error}</p>
+//             <p className="text-sm mt-1">Please try again later.</p>
+//           </div>
+//         )}
+
+//         {/* Loading / Table */}
+//         <div className="mt-6">
+//           {loading ? (
+//             <div className="bg-white rounded-2xl shadow-md p-10 text-center">
+//               <p className="text-xl text-blue-600 font-semibold animate-pulse">
+//                 Loading employees...
+//               </p>
+//             </div>
+//           ) : (
+//             <div className="bg-white rounded-2xl shadow-md p-4">
+//               <EmployeeTable
+//                 employees={employees}
+//                 setEditEmployee={setEditEmployee}
+//                 handleDelete={handleDelete}
+//               />
+//             </div>
+//           )}
+//         </div>
+
+//       </div>
+//     </div>
+//   );
+// }
+//  
+
+
+
+// =============================day 6 task rothEmployees management =============================
+
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Home from "./Task-day-6/Pages/Home";
+import Login from "./Task-day-6/Pages/Login";
+import Dashboard from "./Task-day-6/Pages/Dashboard";
+import Employees from "./Task-day-6/Pages/Employees";
+import Settings from "./Task-day-6/Pages/Settings";
+import EmployeeProfile from "./Task-day-6/Pages/EmployeeProfile";
+import PublicLayout from "./Task-day-6/Layouts/PublicLayout";
+
+import DashboardLayout from "./Task-day-6/Layouts/DashboardLayout";
+import ProtectedRoute from "./Task-day-6/routes/ProtectedRoute";
 
 export default function App() {
-  const {
-    employees,
-    loading,
-    error,
-    fetchEmployees,
-    handleAdd,
-    handleUpdate,
-    handleDelete,
-    handleSearch,
-  } = useEmployees();
-
-  const [editEmployee, setEditEmployee] = useState(null);
-  const [search, setSearch] = useState("");
-
-  const handleSearchChange = (e) => {
-    const value = e.target.value;
-    setSearch(value);
-    handleSearch(value);
-  };
-
   return (
-    <div className="min-h-screen bg-slate-100 py-8 px-4">
-      <div className="max-w-7xl mx-auto">
-
-        {/* Heading */}
-        <div className="bg-white rounded-2xl shadow-md p-6 mb-6">
-          <h1 className="text-4xl font-bold text-center text-blue-700">
-            Employee Management System
-          </h1>
-        </div>
-
-        {/* Employee Form */}
-        <div className="mt-6">
-          <EmployeeForm
-            editEmployee={editEmployee}
-            setEditEmployee={setEditEmployee}
-            handleAdd={handleAdd}
-            handleUpdate={handleUpdate}
-          />
-        </div>
-
-        {/* Search + Refresh */}
-        <div className="bg-white rounded-2xl shadow-md p-4 mt-6">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-
-            {/* Search Bar */}
-            <div className="flex-1">
-              <input
-                type="text"
-                placeholder="Search by name or department..."
-                value={search}
-                onChange={handleSearchChange}
-                className="w-full border border-gray-300 p-3 rounded-lg shadow-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-
-            {/* Refresh Button */}
-            <button
-              onClick={fetchEmployees}
-              className="px-5 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-all duration-200 shadow-md"
-            >
-              🔄 Refresh Employees
-            </button>
-
-          </div>
-        </div>
-
-        {/* Error Message */}
-        {error && (
-          <div className="mt-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl">
-            <p className="font-semibold">⚠ {error}</p>
-            <p className="text-sm mt-1">Please try again later.</p>
-          </div>
-        )}
-
-        {/* Loading / Table */}
-        <div className="mt-6">
-          {loading ? (
-            <div className="bg-white rounded-2xl shadow-md p-10 text-center">
-              <p className="text-xl text-blue-600 font-semibold animate-pulse">
-                Loading employees...
-              </p>
-            </div>
-          ) : (
-            <div className="bg-white rounded-2xl shadow-md p-4">
-              <EmployeeTable
-                employees={employees}
-                setEditEmployee={setEditEmployee}
-                handleDelete={handleDelete}
-              />
-            </div>
-          )}
-        </div>
-
-      </div>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<PublicLayout />}>
+  <Route path="/" element={<Home />} />
+  <Route path="/login" element={<Login />} />
+</Route>
+        <Route
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/employees" element={<Employees />} />
+          <Route path="/employees/:id" element={<EmployeeProfile />} />
+          <Route path="/settings" element={<Settings />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
- 
